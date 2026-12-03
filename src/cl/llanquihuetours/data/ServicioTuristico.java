@@ -9,7 +9,7 @@ public class ServicioTuristico {
     protected boolean estadoServicio;
     protected int idServicio;
 
-    public ServicioTuristico(String nombreServicio, String descripcionServicio, String tipoServicio, boolean estadoServicio, int idServicio) {
+    public ServicioTuristico(String nombreServicio, String descripcionServicio, String tipoServicio,double costoServicio, boolean estadoServicio, int idServicio) {
         this.nombreServicio = nombreServicio;
         this.descripcionServicio = descripcionServicio;
         this.tipoServicio = tipoServicio;

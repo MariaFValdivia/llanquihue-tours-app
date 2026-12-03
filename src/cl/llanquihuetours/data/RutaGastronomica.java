@@ -8,11 +8,11 @@ public class RutaGastronomica extends ServicioTuristico {
     private boolean incluyeAlojamientoExtra;
     private boolean incluyeTransporte;
 
-    public RutaGastronomica (String nombreServicio, String descripcionServicio, String tipoServicio, boolean estadoServicio, int idServicio,
+    public RutaGastronomica (String nombreServicio, String descripcionServicio, String tipoServicio,double costoServicio, boolean estadoServicio, int idServicio,
                              String tipoDeRutaGastronomica,int cantidadDeParadas, String localesVisitados, boolean incluyeAlojamientoExtra
     , boolean incluyeTransporte) {
 
-        super(nombreServicio, descripcionServicio, tipoServicio , estadoServicio, idServicio);
+        super(nombreServicio, descripcionServicio, tipoServicio , costoServicio, estadoServicio, idServicio);
         this.tipoDeRutaGastronomica = tipoDeRutaGastronomica;
         this.cantidadDeParadas = cantidadDeParadas;
         this.localesVisitados = localesVisitados;
@@ -21,7 +21,8 @@ public class RutaGastronomica extends ServicioTuristico {
     }
 
     public void informacionRutaGastronomica(){
-        System.out.println("Ruta Gastronomica: " + this.tipoDeRutaGastronomica
+        System.out.println("======RUTA GASTRONOMICA======" +
+        "\n Ruta Gastronomica: " + this.tipoDeRutaGastronomica
         +"\n Cantidad de  locales visitados: "  + this.cantidadDeParadas
         +"\n Locales visitados: " + this.localesVisitados
         +"\n ¿Incluye alojamiento extra?: " + this.incluyeAlojamientoExtra
