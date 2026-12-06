@@ -2,14 +2,25 @@ package cl.llanquihuetours.data;
 
 public class RutaGastronomica extends ServicioTuristico {
 
-    private String tipoDeRutaGastronomica;
+    private int tipoDeRutaGastronomica;
     private int cantidadDeParadas;
     private String localesVisitados;
     private boolean incluyeAlojamientoExtra;
     private boolean incluyeTransporte;
 
-    public RutaGastronomica (String nombreServicio, String descripcionServicio, String tipoServicio,double costoServicio, boolean estadoServicio, int idServicio,
-                             String tipoDeRutaGastronomica,int cantidadDeParadas, String localesVisitados, boolean incluyeAlojamientoExtra
+    protected String convertirRutaGastronomica(int tipo) {
+        switch (tipo) {
+            case 1: return "Buffet";
+            case 2: return "Cata de Vinos";
+            case 3: return "Comida local";
+            case 4: return "Degustación de quesos";
+            case 5: return "Brunch";
+            default:return "Tipo no especificado";
+        }
+    }
+
+    public RutaGastronomica (String nombreServicio, String descripcionServicio, int tipoServicio,double costoServicio, boolean estadoServicio, int idServicio,
+                             int tipoDeRutaGastronomica,int cantidadDeParadas, String localesVisitados, boolean incluyeAlojamientoExtra
     , boolean incluyeTransporte) {
 
         super(nombreServicio, descripcionServicio, tipoServicio , costoServicio, estadoServicio, idServicio);
@@ -19,21 +30,23 @@ public class RutaGastronomica extends ServicioTuristico {
         this.incluyeAlojamientoExtra = incluyeAlojamientoExtra;
         this.incluyeTransporte = incluyeTransporte;
     }
-
-    public void informacionRutaGastronomica(){
+        @Override
+        public void mostrarInformacion() {
+        super.mostrarInformacion();
         System.out.println("======RUTA GASTRONOMICA======" +
-        "\n Ruta Gastronomica: " + this.tipoDeRutaGastronomica
+        "\n Ruta Gastronomica: " + convertirRutaGastronomica(this.tipoDeRutaGastronomica)
         +"\n Cantidad de  locales visitados: "  + this.cantidadDeParadas
         +"\n Locales visitados: " + this.localesVisitados
-        +"\n ¿Incluye alojamiento extra?: " + this.incluyeAlojamientoExtra
-        +"\n ¿Incluye transporte?: " + this.incluyeTransporte);
+        +"\n ¿Incluye alojamiento extra?: " + convertirASiNo(this.incluyeAlojamientoExtra)
+        +"\n ¿Incluye transporte?: " + convertirASiNo(this.incluyeTransporte)
+        );
     }
 
-    public String getTipoDeRutaGastronomica() {
+    public int getTipoDeRutaGastronomica() {
         return tipoDeRutaGastronomica;
     }
 
-    public void setTipoDeRutaGastronomica(String tipoDeRutaGastronomica) {
+    public void setTipoDeRutaGastronomica(int tipoDeRutaGastronomica) {
         this.tipoDeRutaGastronomica = tipoDeRutaGastronomica;
     }
 

@@ -1,15 +1,30 @@
 package cl.llanquihuetours.data;
+import java.text.NumberFormat;
+import java.util.Locale;
 
 public class ServicioTuristico {
 
     protected String nombreServicio;
     protected String descripcionServicio;
-    protected String tipoServicio;
+    protected int tipoServicio;
     protected double costoServicio;
     protected boolean estadoServicio;
     protected int idServicio;
 
-    public ServicioTuristico(String nombreServicio, String descripcionServicio, String tipoServicio,double costoServicio, boolean estadoServicio, int idServicio) {
+    protected String convertirASiNo(boolean valor) {
+        return valor ? "Sí" : "No";
+    }
+    protected String convertirTipoDeServicio(int tipo) {
+        switch (tipo) {
+            case 1: return "Ruta Gastronómica";
+            case 2: return "Paseo Lacuestre";
+            case 3: return "Excursion Cultural";
+            default:return "Tipo no especificado";
+        }
+    }
+
+
+    public ServicioTuristico(String nombreServicio, String descripcionServicio, int tipoServicio,double costoServicio, boolean estadoServicio, int idServicio) {
         this.nombreServicio = nombreServicio;
         this.descripcionServicio = descripcionServicio;
         this.tipoServicio = tipoServicio;
@@ -17,13 +32,13 @@ public class ServicioTuristico {
         this.estadoServicio = estadoServicio;
         this.idServicio = idServicio;
     }
+    NumberFormat formatoPesos = NumberFormat.getCurrencyInstance(new Locale("es", "CL"));
 
     public void mostrarInformacion(){
         System.out.println("Nombre Servicio: " + this.nombreServicio
                 +  "\n Descripción del servicio: " + this.descripcionServicio
-                + "\n Tipo de servicio: " + this.tipoServicio
-                + "\n Costo del servicio: " + this.costoServicio
-                + "\n Estado del servicio: " + this.estadoServicio
+                + "\n Tipo de servicio: " + convertirTipoDeServicio(this.estadoServicio)
+                + "\n Costo del servicio: " + formatoPesos.format(this.costoServicio)                + "\n Estado del servicio: " + this.estadoServicio
                 +  "\n Id del servicio: " + this.idServicio);
     }
 
@@ -43,11 +58,11 @@ public class ServicioTuristico {
         this.descripcionServicio = descripcionServicio;
     }
 
-    public String getTipoServicio() {
+    public int getTipoServicio() {
         return tipoServicio;
     }
 
-    public void setTipoServicio(String tipoServicio) {
+    public void setTipoServicio(int tipoServicio) {
         this.tipoServicio = tipoServicio;
     }
 

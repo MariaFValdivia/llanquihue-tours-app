@@ -2,13 +2,22 @@ package cl.llanquihuetours.data;
 
 public class ExcursionCultural extends ServicioTuristico {
 
-    private  String tipoExcursion;
+    private  int tipoExcursion;
     private String lugarDeVisita;
     private boolean lugarHistorico;
     private boolean excursionTansporte;
     private boolean excursionComida;
 
-    public ExcursionCultural(String nombreServicio, String descripcionServicio, String tipoServicio, double costoServicio, boolean estadoServicio, int idServicio, String tipoExcursion, String lugarDeVisita, boolean lugarHistorico, boolean excursionTansporte, boolean excursionComida) {
+    protected String convertirTipoDeExcursion(int tipo) {
+        switch (tipo) {
+            case 1: return "Treking";
+            case 2: return "Histórica";
+            case 3: return "Acuática";
+            default:return "Tipo no especificado";
+        }
+    }
+
+    public ExcursionCultural(String nombreServicio, String descripcionServicio, int tipoServicio, double costoServicio, boolean estadoServicio, int idServicio, int tipoExcursion, String lugarDeVisita, boolean lugarHistorico, boolean excursionTansporte, boolean excursionComida) {
         super(nombreServicio, descripcionServicio, tipoServicio, costoServicio, estadoServicio, idServicio);
         this.tipoExcursion = tipoExcursion;
         this.lugarDeVisita = lugarDeVisita;
@@ -17,20 +26,22 @@ public class ExcursionCultural extends ServicioTuristico {
         this.excursionComida = excursionComida;
     }
 
-    public void informacionExcursionCultural(){
+    @Override
+    public void mostrarInformacion() {
+        super.mostrarInformacion();
         System.out.println("======EXCURSION CULTURAL======"
-        + "\n Tipo de excursion: " + this.tipoExcursion
+        + "\n Tipo de excursion: " + convertirTipoDeExcursion(this.tipoExcursion)
         + "\n  Lugar de visita: " + this.lugarDeVisita
-        + "\n ¿Es un lugar histórico?" + this.lugarHistorico
-        + "\n ¿Incluye transporte?" + this.excursionTansporte
-        + "\n ¿Incluye Comida?" + this.excursionComida);
+        + "\n ¿Es un lugar histórico? " + convertirASiNo(this.lugarHistorico)
+        + "\n ¿Incluye transporte? " + convertirASiNo(this.excursionTansporte)
+        + "\n ¿Incluye Comida? " + convertirASiNo(this.excursionComida));
     }
 
-    public String getTipoExcursion() {
+    public int getTipoExcursion() {
         return tipoExcursion;
     }
 
-    public void setTipoExcursion(String tipoExcursion) {
+    public void setTipoExcursion(int tipoExcursion) {
         this.tipoExcursion = tipoExcursion;
     }
 

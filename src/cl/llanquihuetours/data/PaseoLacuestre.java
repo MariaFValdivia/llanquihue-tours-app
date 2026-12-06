@@ -1,34 +1,44 @@
 package cl.llanquihuetours.data;
 
-public class PaseoLacuestre extends ServicioTuristico{
+public class PaseoLacuestre extends ServicioTuristico {
 
-    private String tipoDePaseo;
+    private int tipoDePaseo;
     private String lugarPaseo;
     private String tipoEmbarcacion;
     private int cantidadDePersonas;
 
-    public PaseoLacuestre(String nombreServicio, String descripcionServicio, String tipoServicio, double costoServicio, int estadoServicio, int idServicio,
-                               String tipoDePaseo, String lugarPaseo, String tipoEmbarcacion){
-        super(nombreServicio, descripcionServicio, tipoServicio , costoServicio, estadoServicio, idServicio);
+    protected String convertirTipoDePaseo(int tipo) {
+        switch (tipo) {
+            case 1: return "Paseo Terrestre";
+            case 2: return "Paseo acuático";
+            case 3: return "Paseo aereo";
+            default:return "Tipo no especificado";
+        }
+    }
+    public PaseoLacuestre(String nombreServicio, String descripcionServicio, int tipoServicio, double costoServicio, boolean estadoServicio, int idServicio,
+                          int tipoDePaseo, String lugarPaseo, String tipoEmbarcacion, int cantidadDePersonas) {
+        super(nombreServicio, descripcionServicio, tipoServicio, costoServicio, estadoServicio, idServicio);
         this.tipoDePaseo = tipoDePaseo;
         this.lugarPaseo = lugarPaseo;
         this.tipoEmbarcacion = tipoEmbarcacion;
-        this.cantidadDePersonas = costoServicio;
+        this.cantidadDePersonas = cantidadDePersonas;
     }
 
-    public void informacionPaseoLacuestre(){
-        System.out.println("======PASEO LACUESTRE======"
-        + "\n Paseo Lacuestre:  "+ nombreServicio
-        + "\n Lugar de paseo: " + lugarPaseo
-        +  "\n Tipo de embarcacion: " + tipoEmbarcacion
-        +  "\n Cantidad de personas: " + cantidadDePersonas);
+    @Override
+    public void mostrarInformacion() {
+        super.mostrarInformacion();
+        System.out.println("====== PASEO LACUESTRE ======"
+                + "\n Tipo de paseo: " + convertirTipoDePaseo(this.tipoDePaseo)
+                + "\n Lugar de paseo: " + this.lugarPaseo
+                + "\n Tipo de embarcacion: " + this.tipoEmbarcacion
+                + "\n Cantidad de personas: " + this.cantidadDePersonas);
     }
 
-    public String getTipoDePaseo() {
+    public int getTipoDePaseo() {
         return tipoDePaseo;
     }
 
-    public void setTipoDePaseo(String tipoDePaseo) {
+    public void setTipoDePaseo(int tipoDePaseo) {
         this.tipoDePaseo = tipoDePaseo;
     }
 
