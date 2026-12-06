@@ -61,11 +61,11 @@ public class ExcursionCultural extends ServicioTuristico {
         this.lugarHistorico = lugarHistorico;
     }
 
-    public boolean isExcursionTansporte() {
+    public boolean isExcursionTransporte() {
         return excursionTansporte;
     }
 
-    public void setExcursionTansporte(boolean excursionTansporte) {
+    public void setExcursionTransporte(boolean excursionTansporte) {
         this.excursionTansporte = excursionTansporte;
     }
 

@@ -10,6 +10,80 @@ public class GestionServicios {
     private List<ServicioTuristico> servicios = new ArrayList<>();
     private Scanner sc = new Scanner(System.in);
 
+    public GestionServicios() {
+        cargarServiciosIniciales();
+    }
+
+    private void cargarServiciosIniciales() {
+        servicios.add(new RutaGastronomica(
+                "Ruta del Küchën y Repostería Alemana",
+                "Recorrido por cafés históricos y pastelerías tradicionales",
+                1,
+                28000.0,
+                true,
+                101,
+                3,
+                4,
+                "Frutillar Bajo y Puerto Octay",
+                false,
+                true
+        ));
+
+        servicios.add(new RutaGastronomica(
+                "Cata de Quesos y Cerveza Artesanal",
+                "Degustación guiada en lecherías y cervecerías locales",
+                1,
+                42000.0,
+                true,
+                102,
+                4,
+                3,
+                "Llanquihue y Nueva Braunau",
+                false,
+                true
+        ));
+
+        servicios.add(new PaseoLacuestre(
+                "Navegación Lago Llanquihue",
+                "Recorrido panorámico frente a los volcanes Osorno y Calbuco",
+                2,
+                35000.0,
+                true,
+                103,
+                2,
+                "Bahía de Puerto Varas",
+                "Catamarán",
+                15
+        ));
+
+        servicios.add(new PaseoLacuestre(
+                "Travesía Lago Todos los Santos",
+                "Navegación hacia Peulla rodeada de bosque nativo",
+                2,
+                55000.0,
+                true,
+                104,
+                2,
+                "Petrohué",
+                "Lancha rápida",
+                12
+        ));
+
+        servicios.add(new ExcursionCultural(
+                "Circuito Patrimonial Colonos Alemanes",
+                "Visita guiada por casonas patrimoniales y museos locales",
+                3,
+                22000.0,
+                true,
+                105,
+                2,
+                "Puerto Varas y Frutillar",
+                true,
+                true,
+                false
+        ));
+    }
+
     public ServicioTuristico crearServicio() {
         boolean estadoServicio = false;
         boolean datoValido = false;
@@ -121,123 +195,130 @@ public class GestionServicios {
                     incluyeAlojamientoExtra,
                     incluyeTransporte
             );
-        }
-            ServicioTuristico nuevoservicio = null;
 
-            if (tipoServicio == 2) {
-                int tipoDePaseo = 0;
-                while (tipoDePaseo < 1 || tipoDePaseo > 3) {
-                    try{
-                    System.out.println("Ingrese el tipo de paseo: (\n 1= Paseo terrestre, 2= Paseo acuático, 3= Paseo aereo)");
-                    tipoDePaseo  = sc.nextInt();
+        } else if (tipoServicio == 2) {
+            int tipoDePaseo = 0;
+            while (tipoDePaseo < 1 || tipoDePaseo > 3) {
+                try {
+                    System.out.println("Ingrese el tipo de paseo: \n(1= Paseo terrestre, 2= Paseo acuático, 3= Paseo aéreo)");
+                    tipoDePaseo = sc.nextInt();
                     sc.nextLine();
-                    } catch (Exception e) {
-                        System.out.println("Error: Ingrese un número válido");
-                        sc.nextInt();
+                    if (tipoDePaseo < 1 || tipoDePaseo > 3) {
+                        System.out.println("Error: Ingresa un número entre 1 y 3.");
                     }
+                } catch (Exception e) {
+                    System.out.println("Error: Ingrese un número válido");
+                    sc.nextLine();
                 }
-                System.out.println("Ingrese lugar de paseo: ");
-                String lugarPaseo = sc.nextLine();
-                System.out.println("Ingrese tipo de embarcación; ");
-                String tipoEmbarcacion = sc.nextLine();
-                int cantidadDePersonas = 0;
-                while (cantidadDePersonas < 1 || cantidadDePersonas > 20) {
-                    try {
-                        System.out.println("Ingrese el cantidad de personas: ");
-                        cantidadDePersonas = sc.nextInt();
-                    }catch (Exception e) {
-                        System.out.println("Ingrese un número válido entre 0 a 20");
-                        sc.nextInt();
-                    }
-                }
-                nuevoServicio = new PaseoLacuestre(
-                        nombreServicio,
-                        descripcionServicio,
-                        tipoServicio,
-                        costoServicio,
-                        estadoServicio,
-                        idServicio,
-                        tipoDePaseo,
-                        lugarPaseo,
-                        tipoEmbarcacion,
-                        cantidadDePersonas
-
-                );
             }
-            if (tipoServicio == 3) {
-                int tipoDeExcursion =0;
-                while (tipoDeExcursion < 1 || tipoDeExcursion > 3) {
-                    try{
-                    System.out.println("Ingrese el tipo de excursion: (\n 1= Treking, 2=Histórica, 3=Acuática)");
-                    tipoDeExcursion = sc.nextInt();
-                    }catch (Exception e) {
-                        System.out.println("Ingrese un valor válido: (\n 1= Treking, 2=Histórica, 3=Acuática)");
-                        sc.nextInt();
-                    }
-                }
-                System.out.println("Ingrese nombre de lugar visitado: ");
-                String lugarDeVisita = sc.nextLine();
-                boolean  lugarHistorico =  false;
-                boolean cualidadDelLugar = false;
-                while (!cualidadDelLugar){
-                    try{
-                    System.out.println("¿El lugar visitado es un lugar histórico?: (Escriba 'true' si lo es, de caso contrario escribir 'false') ");
-                    lugarHistorico = sc.nextBoolean();
-                    sc.nextLine();
-                    cualidadDelLugar = true;
-                    }catch (Exception e) {
-                        System.out.println("Debe ingresar 'true' o 'false'");
-                        sc.nextLine();
-                    }
-                }
-                boolean excursionTransporte = false;
-                boolean transporteParaExcursion = false;
-                while (!excursionTransporte){
-                    try {
-                        System.out.println("¿La excursión incluye transporte?: (Escriba 'true' si lo tiene, de caso contrario escribir 'false')");
-                        excursionTransporte = sc.nextBoolean();
-                        sc.nextLine();
-                        transporteParaExcursion = true;
-                }catch (Exception e)  {
-                        System.out.println("Debe ingresar 'true' o 'false'");
-                        sc.nextLine();
-                }
-                boolean excursionComida =  false;
-                boolean comidaParaExcursion = false;
-                while (!excursionComida){
-                        try {
-                            System.out.println("¿La excursión incluye comida?: (Escriba 'true' si la tiene, de caso contrario escribir 'false')");
-                            excursionComida = sc.nextBoolean();
-                            sc.nextLine();
-                            comidaParaExcursion = true;
-                        }catch (Exception e)  {
-                            System.out.println("Debe ingresar 'true' o 'false'");
-                            sc.nextLine();
-                        }
-                    }
-                nuevoServicio = new ExcursionCultural(
-                        nombreServicio,
-                        descripcionServicio,
-                        tipoServicio,
-                        costoServicio,
-                        estadoServicio,
-                        idServicio,
-                        tipoDeExcursion,
-                        lugarDeVisita,
-                        lugarHistorico,
-                        excursionTransporte,
-                        excursionComida
-                );
 
+            System.out.println("Ingrese lugar de paseo: ");
+            String lugarPaseo = sc.nextLine();
+
+            System.out.println("Ingrese tipo de embarcación: ");
+            String tipoEmbarcacion = sc.nextLine();
+
+            int cantidadDePersonas = 0;
+            while (cantidadDePersonas < 1 || cantidadDePersonas > 20) {
+                try {
+                    System.out.println("Ingrese la cantidad de personas: ");
+                    cantidadDePersonas = sc.nextInt();
+                    sc.nextLine();
+                    if (cantidadDePersonas < 1 || cantidadDePersonas > 20) {
+                        System.out.println("Error: Ingrese un número entre 1 y 20.");
+                    }
+                } catch (Exception e) {
+                    System.out.println("Ingrese un número válido entre 1 a 20");
+                    sc.nextLine();
                 }
-        } else{
-            nuevoServicio = new ServicioTuristico(
+            }
+
+            nuevoServicio = new PaseoLacuestre(
                     nombreServicio,
                     descripcionServicio,
                     tipoServicio,
                     costoServicio,
                     estadoServicio,
-                    idServicio
+                    idServicio,
+                    tipoDePaseo,
+                    lugarPaseo,
+                    tipoEmbarcacion,
+                    cantidadDePersonas
+            );
+
+        } else if (tipoServicio == 3) {
+            int tipoDeExcursion = 0;
+            while (tipoDeExcursion < 1 || tipoDeExcursion > 3) {
+                try {
+                    System.out.println("Ingrese el tipo de excursión: \n(1= Trekking, 2= Histórica, 3= Acuática)");
+                    tipoDeExcursion = sc.nextInt();
+                    sc.nextLine();
+                    if (tipoDeExcursion < 1 || tipoDeExcursion > 3) {
+                        System.out.println("Error: Ingresa un número entre 1 y 3.");
+                    }
+                } catch (Exception e) {
+                    System.out.println("Ingrese un valor válido: \n(1= Trekking, 2= Histórica, 3= Acuática)");
+                    sc.nextLine();
+                }
+            }
+
+            System.out.println("Ingrese nombre de lugar visitado: ");
+            String lugarDeVisita = sc.nextLine();
+
+            boolean lugarHistorico = false;
+            boolean cualidadDelLugar = false;
+            while (!cualidadDelLugar) {
+                try {
+                    System.out.println("¿El lugar visitado es un lugar histórico? (Escriba 'true' si lo es, de caso contrario escribir 'false'): ");
+                    lugarHistorico = sc.nextBoolean();
+                    sc.nextLine();
+                    cualidadDelLugar = true;
+                } catch (Exception e) {
+                    System.out.println("Debe ingresar 'true' o 'false'");
+                    sc.nextLine();
+                }
+            }
+
+            boolean excursionTransporte = false;
+            boolean transporteParaExcursion = false;
+            while (!transporteParaExcursion) {
+                try {
+                    System.out.println("¿La excursión incluye transporte? (Escriba 'true' si lo tiene, de caso contrario escribir 'false'): ");
+                    excursionTransporte = sc.nextBoolean();
+                    sc.nextLine();
+                    transporteParaExcursion = true;
+                } catch (Exception e) {
+                    System.out.println("Debe ingresar 'true' o 'false'");
+                    sc.nextLine();
+                }
+            }
+
+            boolean excursionComida = false;
+            boolean comidaParaExcursion = false;
+            while (!comidaParaExcursion) {
+                try {
+                    System.out.println("¿La excursión incluye comida? (Escriba 'true' si la tiene, de caso contrario escribir 'false'): ");
+                    excursionComida = sc.nextBoolean();
+                    sc.nextLine();
+                    comidaParaExcursion = true;
+                } catch (Exception e) {
+                    System.out.println("Debe ingresar 'true' o 'false'");
+                    sc.nextLine();
+                }
+            }
+
+            nuevoServicio = new ExcursionCultural(
+                    nombreServicio,
+                    descripcionServicio,
+                    tipoServicio,
+                    costoServicio,
+                    estadoServicio,
+                    idServicio,
+                    tipoDeExcursion,
+                    lugarDeVisita,
+                    lugarHistorico,
+                    excursionTransporte,
+                    excursionComida
             );
         }
 

@@ -37,7 +37,8 @@ public class ServicioTuristico {
     public void mostrarInformacion(){
         System.out.println("Nombre Servicio: " + this.nombreServicio
                 +  "\n Descripción del servicio: " + this.descripcionServicio
-                + "\n Tipo de servicio: " + convertirTipoDeServicio(this.estadoServicio)
+                + "\n ¿Está disponible: " + convertirASiNo(this.estadoServicio)
+                + "\n Tipo de servicio: " + convertirTipoDeServicio(this.tipoServicio)
                 + "\n Costo del servicio: " + formatoPesos.format(this.costoServicio)                + "\n Estado del servicio: " + this.estadoServicio
                 +  "\n Id del servicio: " + this.idServicio);
     }
