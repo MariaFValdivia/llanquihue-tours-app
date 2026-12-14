@@ -1,8 +1,10 @@
 package cl.llanquihuetours.data;
+
+import cl.llanquihuetours.model.Registrable;
 import java.text.NumberFormat;
 import java.util.Locale;
 
-public class ServicioTuristico {
+public class ServicioTuristico implements Registrable {
 
     protected String nombreServicio;
     protected String descripcionServicio;
@@ -11,20 +13,22 @@ public class ServicioTuristico {
     protected boolean estadoServicio;
     protected int idServicio;
 
+    protected NumberFormat formatoPesos = NumberFormat.getCurrencyInstance(new Locale("es", "CL"));
+
     protected String convertirASiNo(boolean valor) {
         return valor ? "Sí" : "No";
     }
+
     protected String convertirTipoDeServicio(int tipo) {
         switch (tipo) {
             case 1: return "Ruta Gastronómica";
             case 2: return "Paseo Lacuestre";
-            case 3: return "Excursion Cultural";
-            default:return "Tipo no especificado";
+            case 3: return "Excursión Cultural";
+            default: return "Tipo no especificado";
         }
     }
 
-
-    public ServicioTuristico(String nombreServicio, String descripcionServicio, int tipoServicio,double costoServicio, boolean estadoServicio, int idServicio) {
+    public ServicioTuristico(String nombreServicio, String descripcionServicio, int tipoServicio, double costoServicio, boolean estadoServicio, int idServicio) {
         this.nombreServicio = nombreServicio;
         this.descripcionServicio = descripcionServicio;
         this.tipoServicio = tipoServicio;
@@ -32,15 +36,23 @@ public class ServicioTuristico {
         this.estadoServicio = estadoServicio;
         this.idServicio = idServicio;
     }
-    NumberFormat formatoPesos = NumberFormat.getCurrencyInstance(new Locale("es", "CL"));
 
-    public void mostrarInformacion(){
+    public void mostrarInformacion() {
         System.out.println("Nombre Servicio: " + this.nombreServicio
-                +  "\n Descripción del servicio: " + this.descripcionServicio
+                + "\n Descripción del servicio: " + this.descripcionServicio
                 + "\n ¿Está disponible: " + convertirASiNo(this.estadoServicio)
                 + "\n Tipo de servicio: " + convertirTipoDeServicio(this.tipoServicio)
-                + "\n Costo del servicio: " + formatoPesos.format(this.costoServicio)                + "\n Estado del servicio: " + this.estadoServicio
-                +  "\n Id del servicio: " + this.idServicio);
+                + "\n Costo del servicio: " + formatoPesos.format(this.costoServicio)
+                + "\n Estado del servicio: " + this.estadoServicio
+                + "\n Id del servicio: " + this.idServicio);
+    }
+
+    @Override
+    public String mostrarResumen() {
+        return "[ID: " + idServicio + "] " + nombreServicio
+                + " (" + convertirTipoDeServicio(tipoServicio) + ") - "
+                + formatoPesos.format(costoServicio)
+                + " | Disponible: " + convertirASiNo(estadoServicio);
     }
 
     public String getNombreServicio() {

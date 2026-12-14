@@ -7,6 +7,10 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            new VentanaPrincipal().setVisible(true);
+        });
+
         GestionServicios gestion = new GestionServicios();
         Scanner sc = new Scanner(System.in);
         int opcion = 0;

@@ -2,7 +2,7 @@ package cl.llanquihuetours.data;
 
 public class ExcursionCultural extends ServicioTuristico {
 
-    private  int tipoExcursion;
+    private int tipoExcursion;
     private String lugarDeVisita;
     private boolean lugarHistorico;
     private boolean excursionTansporte;
@@ -13,11 +13,12 @@ public class ExcursionCultural extends ServicioTuristico {
             case 1: return "Treking";
             case 2: return "Histórica";
             case 3: return "Acuática";
-            default:return "Tipo no especificado";
+            default: return "Tipo no especificado";
         }
     }
 
-    public ExcursionCultural(String nombreServicio, String descripcionServicio, int tipoServicio, double costoServicio, boolean estadoServicio, int idServicio, int tipoExcursion, String lugarDeVisita, boolean lugarHistorico, boolean excursionTansporte, boolean excursionComida) {
+    public ExcursionCultural(String nombreServicio, String descripcionServicio, int tipoServicio, double costoServicio, boolean estadoServicio, int idServicio,
+                             int tipoExcursion, String lugarDeVisita, boolean lugarHistorico, boolean excursionTansporte, boolean excursionComida) {
         super(nombreServicio, descripcionServicio, tipoServicio, costoServicio, estadoServicio, idServicio);
         this.tipoExcursion = tipoExcursion;
         this.lugarDeVisita = lugarDeVisita;
@@ -30,11 +31,20 @@ public class ExcursionCultural extends ServicioTuristico {
     public void mostrarInformacion() {
         super.mostrarInformacion();
         System.out.println("======EXCURSION CULTURAL======"
-        + "\n Tipo de excursion: " + convertirTipoDeExcursion(this.tipoExcursion)
-        + "\n  Lugar de visita: " + this.lugarDeVisita
-        + "\n ¿Es un lugar histórico? " + convertirASiNo(this.lugarHistorico)
-        + "\n ¿Incluye transporte? " + convertirASiNo(this.excursionTansporte)
-        + "\n ¿Incluye Comida? " + convertirASiNo(this.excursionComida));
+                + "\n Tipo de excursion: " + convertirTipoDeExcursion(this.tipoExcursion)
+                + "\n Lugar de visita: " + this.lugarDeVisita
+                + "\n ¿Es un lugar histórico? " + convertirASiNo(this.lugarHistorico)
+                + "\n ¿Incluye transporte? " + convertirASiNo(this.excursionTansporte)
+                + "\n ¿Incluye Comida? " + convertirASiNo(this.excursionComida));
+    }
+
+    @Override
+    public String mostrarResumen() {
+        return "[EXCURSIÓN CULTURAL #" + idServicio + "] " + nombreServicio
+                + " | Tipo: " + convertirTipoDeExcursion(tipoExcursion)
+                + " | Lugar: " + lugarDeVisita
+                + " | Histórico: " + convertirASiNo(lugarHistorico)
+                + " | Valor: " + formatoPesos.format(costoServicio);
     }
 
     public int getTipoExcursion() {

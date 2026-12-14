@@ -11,10 +11,11 @@ public class PaseoLacuestre extends ServicioTuristico {
         switch (tipo) {
             case 1: return "Paseo Terrestre";
             case 2: return "Paseo acuático";
-            case 3: return "Paseo aereo";
-            default:return "Tipo no especificado";
+            case 3: return "Paseo aéreo";
+            default: return "Tipo no especificado";
         }
     }
+
     public PaseoLacuestre(String nombreServicio, String descripcionServicio, int tipoServicio, double costoServicio, boolean estadoServicio, int idServicio,
                           int tipoDePaseo, String lugarPaseo, String tipoEmbarcacion, int cantidadDePersonas) {
         super(nombreServicio, descripcionServicio, tipoServicio, costoServicio, estadoServicio, idServicio);
@@ -34,6 +35,13 @@ public class PaseoLacuestre extends ServicioTuristico {
                 + "\n Cantidad de personas: " + this.cantidadDePersonas);
     }
 
+    @Override
+    public String mostrarResumen() {
+        return "[PASEO LACUESTRE #" + idServicio + "] " + nombreServicio
+                + " | Lugar: " + lugarPaseo
+                + " | Embarcación: " + tipoEmbarcacion + " (Máx. " + cantidadDePersonas + " pers.)"
+                + " | Valor: " + formatoPesos.format(costoServicio);
+    }
     public int getTipoDePaseo() {
         return tipoDePaseo;
     }
