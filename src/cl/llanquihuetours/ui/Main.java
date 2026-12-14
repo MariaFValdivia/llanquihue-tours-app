@@ -1,4 +1,4 @@
-package cl.llanquihuetours.main;
+package cl.llanquihuetours.ui;
 
 import cl.llanquihuetours.data.GestorEntidades;
 import cl.llanquihuetours.data.ServicioTuristico;
