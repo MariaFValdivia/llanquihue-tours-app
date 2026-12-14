@@ -3,7 +3,7 @@ package cl.llanquihuetours.ui;
 import cl.llanquihuetours.data.GestorEntidades;
 import cl.llanquihuetours.data.ServicioTuristico;
 import cl.llanquihuetours.model.GestionServicios;
-import cl.llanquihuetours.ui.VentanaPrincipal; // <-- Faltaba esta línea
+import cl.llanquihuetours.ui.VentanaPrincipal;
 import java.util.List;
 import java.util.Scanner;
 import javax.swing.SwingUtilities;
