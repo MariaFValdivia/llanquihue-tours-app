@@ -1,0 +1,5 @@
+1;101;Ruta del Küchën y Repostería Alemana;Recorrido por cafés históricos y pastelerías tradicionales;28000;true;3;4;Frutillar Bajo y Puerto Octay;false;true
+1;102;Cata de Quesos y Cerveza Artesanal;Degustación guiada en lecherías y cervecerías locales;42000;true;4;3;Llanquihue y Nueva Braunau;false;true
+2;103;Navegación Lago Llanquihue;Recorrido panorámico frente a los volcanes Osorno y Calbuco;35000;true;2;Bahía de Puerto Varas;Catamarán;15
+2;104;Travesía Lago Todos los Santos;Navegación hacia Peulla rodeada de bosque nativo;55000;true;2;Petrohué;Lancha rápida;12
+3;105;Circuito Patrimonial Colonos Alemanes;Visita guiada por casonas patrimoniales y museos locales;22000;true;2;Puerto Varas y Frutillar;true;true;false
