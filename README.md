@@ -16,7 +16,7 @@ El proyecto fue desarrollado a partir de un caso contextualizado, abordando prob
 
 
 
-**Repositorio GitHub:** \[[https://github.com/MariaFValdivia/llanquihue-tours-personal-system](https://github.com/MariaFValdivia/Llanquihue-Tours-App)]
+**Repositorio GitHub:** \[[[https://github.com/MariaFValdivia/llanquihue-tours-personal-system](https://github.com/MariaFValdivia/Llanquihue-Tours-App)]](https://github.com/MariaFValdivia/llanquihue-tours-app)
 **Fecha de entrega:** \[20/12/2026]
 
 ---
