@@ -17,11 +17,11 @@ El proyecto fue desarrollado a partir de un caso contextualizado, abordando prob
 
 
 **Repositorio GitHub:** \[[https://github.com/MariaFValdivia/llanquihue-tours-personal-system](https://github.com/MariaFValdivia/Llanquihue-Tours-App)]
-**Fecha de entrega:** \[16/11/2026]
+**Fecha de entrega:** \[20/12/2026]
 
 ---
 
-© Duoc UC | Escuela de Informática y Telecomunicaciones | Evaluación semana 3 
+© Duoc UC | Escuela de Informática y Telecomunicaciones | Evaluación semana 9 
 
 
 
