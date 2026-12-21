@@ -1,8 +1,10 @@
 package cl.llanquihuetours.utils;
 
+import cl.llanquihuetours.data.Cliente;
 import cl.llanquihuetours.data.ExcursionCultural;
 import cl.llanquihuetours.data.GuiaTuristico;
 import cl.llanquihuetours.data.PaseoLacuestre;
+import cl.llanquihuetours.data.Rut;
 import cl.llanquihuetours.data.RutaGastronomica;
 import cl.llanquihuetours.model.Registrable;
 
@@ -28,7 +30,7 @@ public class LectorArchivos {
                 int id = Integer.parseInt(datos[1].trim());
                 String nombre = datos[2].trim();
                 String descripcion = datos[3].trim();
-                double costo = Double.parseDouble(datos[4].trim());
+                double costo = Double.parseDouble(datos[4].trim().replace(",", "."));
                 boolean estado = Boolean.parseBoolean(datos[5].trim());
 
                 if (tipoServicio == 1) {
@@ -73,12 +75,24 @@ public class LectorArchivos {
                 if (linea.isEmpty()) continue;
 
                 String[] datos = linea.split(";");
-                if (datos[0].trim().equalsIgnoreCase("GUIA")) {
-                    String rut = datos[1].trim();
-                    String nombre = datos[2].trim();
-                    String idioma = datos[3].trim();
-                    int experiencia = Integer.parseInt(datos[4].trim());
-                    lista.add(new GuiaTuristico(rut, nombre, idioma, experiencia));
+                String tipo = datos[0].trim();
+
+                try {
+                    if (tipo.equalsIgnoreCase("GUIA")) {
+                        Rut rut = new Rut(datos[1].trim());
+                        String nombre = datos[2].trim();
+                        String idioma = datos[3].trim();
+                        int experiencia = Integer.parseInt(datos[4].trim());
+                        lista.add(new GuiaTuristico(rut, nombre, idioma, experiencia));
+                    } else if (tipo.equalsIgnoreCase("CLIENTE")) {
+                        Rut rut = new Rut(datos[1].trim());
+                        String nombre = datos[2].trim();
+                        String correo = datos[3].trim();
+                        String telefono = datos[4].trim();
+                        lista.add(new Cliente(rut, nombre, correo, telefono));
+                    }
+                } catch (RutInvalidoException e) {
+                    System.out.println("RUT inválido en " + rutaArchivo + ": " + e.getMessage());
                 }
             }
         } catch (IOException | NumberFormatException | ArrayIndexOutOfBoundsException e) {

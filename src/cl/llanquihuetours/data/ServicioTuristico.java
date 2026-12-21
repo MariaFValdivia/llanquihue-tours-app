@@ -48,11 +48,21 @@ public class ServicioTuristico implements Registrable {
     }
 
     @Override
-    public String mostrarResumen() {
+    public void registrar() {
+        System.out.println("Servicio turístico registrado: " + this.nombreServicio);
+    }
+
+    @Override
+    public String mostrarDatos() {
         return "[ID: " + idServicio + "] " + nombreServicio
                 + " (" + convertirTipoDeServicio(tipoServicio) + ") - "
                 + formatoPesos.format(costoServicio)
                 + " | Disponible: " + convertirASiNo(estadoServicio);
+    }
+
+    @Override
+    public String toString() {
+        return mostrarDatos();
     }
 
     public String getNombreServicio() {
@@ -103,4 +113,3 @@ public class ServicioTuristico implements Registrable {
         this.idServicio = idServicio;
     }
 }
-

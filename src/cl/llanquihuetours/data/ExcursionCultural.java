@@ -39,12 +39,22 @@ public class ExcursionCultural extends ServicioTuristico {
     }
 
     @Override
-    public String mostrarResumen() {
+    public void registrar() {
+        System.out.println("Excursión cultural registrada: " + this.nombreServicio);
+    }
+
+    @Override
+    public String mostrarDatos() {
         return "[EXCURSIÓN CULTURAL #" + idServicio + "] " + nombreServicio
                 + " | Tipo: " + convertirTipoDeExcursion(tipoExcursion)
                 + " | Lugar: " + lugarDeVisita
                 + " | Histórico: " + convertirASiNo(lugarHistorico)
                 + " | Valor: " + formatoPesos.format(costoServicio);
+    }
+
+    @Override
+    public String toString() {
+        return mostrarDatos();
     }
 
     public int getTipoExcursion() {
@@ -87,3 +97,4 @@ public class ExcursionCultural extends ServicioTuristico {
         this.excursionComida = excursionComida;
     }
 }
+

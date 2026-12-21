@@ -96,4 +96,10 @@ public class GestorEntidades {
                 .append(" | Clientes: ").append(totalClientes)
                 .append(" | Reservas: ").append(totalReservas).append("\n");
 
-        return sb.to
+        return sb.toString();
+    }
+
+    public String obtenerResumenCompleto() {
+        return obtenerResumen(entidades);
+    }
+}

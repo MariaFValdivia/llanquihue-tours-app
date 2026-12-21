@@ -36,12 +36,24 @@ public class PaseoLacuestre extends ServicioTuristico {
     }
 
     @Override
-    public String mostrarResumen() {
+    public void registrar() {
+        System.out.println("Paseo lacuestre registrado: " + this.nombreServicio);
+    }
+
+    @Override
+    public String mostrarDatos() {
         return "[PASEO LACUESTRE #" + idServicio + "] " + nombreServicio
+                + " | Tipo: " + convertirTipoDePaseo(tipoDePaseo)
                 + " | Lugar: " + lugarPaseo
                 + " | Embarcación: " + tipoEmbarcacion + " (Máx. " + cantidadDePersonas + " pers.)"
                 + " | Valor: " + formatoPesos.format(costoServicio);
     }
+
+    @Override
+    public String toString() {
+        return mostrarDatos();
+    }
+
     public int getTipoDePaseo() {
         return tipoDePaseo;
     }

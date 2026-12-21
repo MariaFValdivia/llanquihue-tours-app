@@ -42,12 +42,24 @@ public class RutaGastronomica extends ServicioTuristico {
     }
 
     @Override
-    public String mostrarResumen() {
+    public void registrar() {
+        System.out.println("Ruta gastronómica registrada: " + this.nombreServicio);
+    }
+
+    @Override
+    public String mostrarDatos() {
         return "[RUTA GASTRONÓMICA #" + idServicio + "] " + nombreServicio
                 + " | Tipo: " + convertirRutaGastronomica(tipoDeRutaGastronomica)
                 + " | Locales (" + cantidadDeParadas + "): " + localesVisitados
+                + " | Transporte: " + convertirASiNo(incluyeTransporte)
                 + " | Valor: " + formatoPesos.format(costoServicio);
     }
+
+    @Override
+    public String toString() {
+        return mostrarDatos();
+    }
+
     public int getTipoDeRutaGastronomica() {
         return tipoDeRutaGastronomica;
     }
@@ -88,3 +100,4 @@ public class RutaGastronomica extends ServicioTuristico {
         this.incluyeTransporte = incluyeTransporte;
     }
 }
+

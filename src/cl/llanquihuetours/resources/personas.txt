@@ -1,4 +1,0 @@
-GUIA;18.345.678-9;Camila Soto;Inglés / Español;6
-GUIA;16.789.123-4;Mateo Vargas;Alemán / Español;8
-CLIENTE;19.456.789-2;Valentina Rojas;valentina@correo.cl;+56911223344
-CLIENTE;17.234.567-8;Diego Morales;diego@correo.cl;+56955667788
